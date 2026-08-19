@@ -1,0 +1,270 @@
+#!/bin/bash
+echo "ENTER THREE NUMBERS"
+read a b c
+if [ $a -gt $b ] && [ $a -gt $c ]
+then
+ echo "$a is greater"
+elif [ $b -gt $c ]
+then
+ echo "$b is greater"
+else
+ echo "$c is greater"
+fi
+
+#!/bin/bash
+echo "ENTER THE NUMBER:"
+read n
+fact=1
+while [ $n -gt 1 ]
+do
+ fact=$((fact * n))
+ n=$((n - 1))
+done
+echo "FACTORIAL OF THE GIVEN NUMBER IS $fact"
+
+#!/bin/bash
+echo "ENTER THE RANGE:"
+read n
+x=1
+sum=0
+while [ $x -le $n ]
+do
+ sum=$((sum + x))
+ x=$((x + 2))
+done
+echo "SUM = $sum"
+
+#!/bin/bash
+echo "ENTER THE LIMIT:"
+read n
+p=-1
+q=1
+i=1
+while [ $i -le $n ]
+do
+ r=$((p + q))
+ p=$q
+ q=$r
+ echo "$r"
+ i=$((i + 1))
+done
+
+#!/bin/bash
+echo "ENTER THE VALUE OF A:"
+read a
+echo "ENTER THE VALUE OF B:"
+read b
+echo "ENTER THE OPTION TO PERFORM"
+echo "1. ADDITION"
+echo "2. SUBTRACTION"
+echo "3. MULTIPLICATION"
+echo "4. DIVISION"
+read op
+case "$op" in
+ 1) echo "Result = $((a + b))" ;;
+ 2) echo "Result = $((a - b))" ;;
+ 3) echo "Result = $((a * b))" ;;
+ 4) echo "Result = $((a / b))" ;;
+ *) echo "Invalid Option" ;;
+esac
+
+#!/bin/bash
+echo "ENTER THE NUMBER"
+read a
+max=0
+while [ $a -gt 0 ]
+do
+ r=$((a % 10))
+ if [ $r -gt $max ]
+ then
+ max=$r
+ fi
+ a=$((a / 10))
+done
+echo "THE LARGEST DIGIT OF THE NUMBER: $max"
+
+#!/bin/bash
+echo "ENTER THE STRING TO CHECK PALINDROME"
+read str
+len=$(echo -n "$str" | wc -c)
+i=1
+j=$((len / 2))
+while [ $i -le $j ]
+do
+ k=$(echo "$str" | cut -c $i)
+ l=$(echo "$str" | cut -c $len)
+ if [ "$k" != "$l" ]
+ then
+ echo "$str is not a palindrome"
+ exit
+ fi
+ i=$((i + 1))
+ len=$((len - 1))
+done
+echo "$str is a palindrome"
+
+#!/bin/bash
+echo "ENTER THE NUMBER"
+read n
+rnum=0
+while [ $n -ne 0 ]
+do
+ remainder=$((n % 10))
+ rnum=$((rnum * 10 + remainder))
+ n=$((n / 10))
+done
+echo "REVERSE OF THE NUMBER IS $rnum"
+
+
+OUTPUT
+
+=== date ===
+Wed Aug 19 06:36:28 UTC 2026
+=== date +%H-%M-%S ===
+06-36-28
+=== cal 2026 ===
+                            2026
+      January               February               March          
+Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  
+             1  2  3   1  2  3  4  5  6  7   1  2  3  4  5  6  7  
+ 4  5  6  7  8  9 10   8  9 10 11 12 13 14   8  9 10 11 12 13 14  
+11 12 13 14 15 16 17  15 16 17 18 19 20 21  15 16 17 18 19 20 21  
+18 19 20 21 22 23 24  22 23 24 25 26 27 28  22 23 24 25 26 27 28  
+25 26 27 28 29 30 31                        29 30 31              
+                                                                  
+
+       April                  May                   June          
+Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  
+          1  2  3  4                  1  2      1  2  3  4  5  6  
+ 5  6  7  8  9 10 11   3  4  5  6  7  8  9   7  8  9 10 11 12 13  
+12 13 14 15 16 17 18  10 11 12 13 14 15 16  14 15 16 17 18 19 20  
+19 20 21 22 23 24 25  17 18 19 20 21 22 23  21 22 23 24 25 26 27  
+26 27 28 29 30        24 25 26 27 28 29 30  28 29 30              
+                      31                                          
+
+        July                 August              September        
+Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  
+          1  2  3  4                     1         1  2  3  4  5  
+ 5  6  7  8  9 10 11   2  3  4  5  6  7  8   6  7  8  9 10 11 12  
+12 13 14 15 16 17 18   9 10 11 12 13 14 15  13 14 15 16 17 18 19  
+19 20 21 22 23 24 25  16 17 18 19 20 21 22  20 21 22 23 24 25 26  
+26 27 28 29 30 31     23 24 25 26 27 28 29  27 28 29 30           
+                      30 31                                       
+
+      October               November              December        
+Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  Su Mo Tu We Th Fr Sa  
+             1  2  3   1  2  3  4  5  6  7         1  2  3  4  5  
+ 4  5  6  7  8  9 10   8  9 10 11 12 13 14   6  7  8  9 10 11 12  
+11 12 13 14 15 16 17  15 16 17 18 19 20 21  13 14 15 16 17 18 19  
+18 19 20 21 22 23 24  22 23 24 25 26 27 28  20 21 22 23 24 25 26  
+25 26 27 28 29 30 31  29 30                 27 28 29 30 31        
+                                                                  
+=== cal 6 2026 ===
+     June 2026        
+Su Mo Tu We Th Fr Sa  
+    1  2  3  4  5  6  
+ 7  8  9 10 11 12 13  
+14 15 16 17 18 19 20  
+21 22 23 24 25 26 27  
+28 29 30              
+                      
+=== echo Hello World ===
+Hello World
+=== whoami ===
+root
+=== bc: 5+3 ===
+8
+=== bc base conv obase=2;10 ===
+1010
+=== pwd ===
+/home/claude/os_lab/exp2
+=== mkdir/cd/rmdir demo ===
+/home/claude/os_lab/exp2/demo
+removed
+=== cat > file1.txt ===
+Hello Unix
+=== cat -n file1.txt ===
+     1	Hello Unix
+=== cp/mv/rm demo ===
+Hello Unix
+file3.txt
+=== wc file1.txt ===
+ 1  2 11 file1.txt
+=== sort demo ===
+apple
+banana
+cherry
+=== ls -l ===
+total 16
+-rw-r--r-- 1 root root   11 Aug 19 06:36 file1.txt
+-rw-r--r-- 1 root root   20 Aug 19 06:36 names.txt
+-rw-r--r-- 1 root root   51 Aug 19 06:36 seqfile.txt
+-rw-r--r-- 1 root root 2902 Aug 19 06:36 unix_commands_output.txt
+=== head/tail demo ===
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+---tail---
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+=== grep demo ===
+5
+15
+=== pipe demo: ls | wc -l ===
+4
+=== tr demo ===
+UNIX
+
+ENTER THREE NUMBERS
+45 is greater
+
+ENTER THE NUMBER:
+FACTORIAL OF THE GIVEN NUMBER IS 120
+
+ENTER THE RANGE:
+SUM = 25
+
+ENTER THE LIMIT:
+0
+1
+1
+2
+3
+5
+8
+13
+
+ENTER THE VALUE OF A:
+ENTER THE VALUE OF B:
+ENTER THE OPTION TO PERFORM
+1. ADDITION
+2. SUBTRACTION
+3. MULTIPLICATION
+4. DIVISION
+Result = 25
+
+ENTER THE NUMBER
+THE LARGEST DIGIT OF THE NUMBER: 9
+
+ENTER THE STRING TO CHECK PALINDROME
+madam is a palindrome
+ENTER THE STRING TO CHECK PALINDROME
+hello is not a palindrome
+
+ENTER THE NUMBER
+REVERSE OF THE NUMBER IS 54321

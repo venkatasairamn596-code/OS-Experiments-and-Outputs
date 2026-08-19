@@ -1,0 +1,13 @@
+No source code (hardware installation procedure - Windows OS installation using bootable USB media, BIOS/UEFI boot configuration, and Windows setup wizard).
+
+Verification commands (Windows-only, not executable here):
+winver
+systeminfo
+hostname
+diskpart
+list disk
+slmgr /xpr
+ipconfig
+
+OUTPUT
+Not applicable - no code to execute.
